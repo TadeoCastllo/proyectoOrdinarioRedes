@@ -154,4 +154,4 @@ touch -d '2026-01-10 16:45' documentos/redes_tcp.txt "documentos/Informe Final (
 touch -d '2026-09-01 11:11' documentos/manual.pdf multimedia/conferencia.mp4
 
 echo "Árbol de prueba creado en: $(pwd)"
-find . -type f 2>/dev/null | wc -l | xargs echo "Archivos:"
+(find . -type f 2>/dev/null || true) | wc -l | xargs echo "Archivos:"

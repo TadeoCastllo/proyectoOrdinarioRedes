@@ -27,6 +27,9 @@ BEGIN {
     tz += 0
     split("enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre", MES, " ")
     modo_bytes = (length("á") == 2)    # mawk / locale C cuentan bytes, no caracteres
+    if (modo_bytes) {
+        for (i = 128; i <= 191; i++) CONT[sprintf("%c", i)] = 1
+    }
 
     # Grupos lógicos de extensiones (los mismos que usa taxonomia.pl).
     grupo("Documentos",  "pdf doc docx odt txt md markdown rst rtf tex xls xlsx ods csv tsv ppt pptx odp epub html htm")
@@ -71,10 +74,14 @@ function civil(e,    z, era, doe, yoe, doy, mp, d, m, y) {
     return sprintf("%04d-%02d-%02d", y, m, d)
 }
 
-function ancho(s,    t) {
-    if (!modo_bytes) return length(s)
-    t = s
-    return length(s) - gsub(/[\200-\277]/, "", t)   # no contar bytes de continuación UTF-8
+function ancho(s,    n, i, len) {
+    len = length(s)
+    if (!modo_bytes) return len
+    n = 0
+    for (i = 1; i <= len; i++) {
+        if (!(substr(s, i, 1) in CONT)) n++   # no contar bytes de continuación UTF-8
+    }
+    return n
 }
 function rellenar(s, w, der,    n) {
     n = w - ancho(s); if (n < 0) n = 0
