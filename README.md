@@ -161,3 +161,13 @@ scripts** que el CLI, así no se duplica lógica:
 - Rendimiento: `file` y `md5sum` por lotes y en paralelo; `md5sum` solo de archivos con
   tamaño repetido; la búsqueda solo lee del índice invertido las filas de las palabras buscadas.
 - Escritura atómica del índice (archivo temporal + `mv`).
+
+## Declaración Uso De IA
+
+En la realización de este proyecto se
+emplearon las herramientas de Inteligencia Artificial Claude y Gemini como recursos
+auxiliares para la consulta de sintaxis en Bash, AWK y Perl, la depuración de casos límite
+en el manejo de archivos y la organización editorial de este reporte. El diseño
+arquitectónico, la codificación e integración de los módulos, las pruebas de
+funcionamiento y la validación final del software fueron realizados y verificados en su
+totalidad por los integrantes del equipo.
